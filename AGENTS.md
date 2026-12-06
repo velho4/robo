@@ -1,6 +1,8 @@
 # AGENTS.md
 
-Autonomous mapping robot, with lidar, and inertial measuring unit. Esp32 running onboard and ros2 runnign in laptop over wifi. 
+Wireless mapping robot: the ESP32 runs motor control, encoders and the IMU, and
+forwards LiDAR data over Wi-Fi (UDP) to ROS 2 on a separate laptop. The same binary
+protocol runs over USB serial during development. No micro-ROS before the demo.
 Human-owned, never change (propose in text instead): safety layer, kinematics.
 
 ## Pinned environment
@@ -23,3 +25,4 @@ Human-owned, never change (propose in text instead): safety layer, kinematics.
 ## Hard rules
 - Never flash firmware, open /dev/tty*, or publish /cmd_vel to the real robot.
 - Never edit, skip or delete tests to get green. Stop and explain instead.
+-  Never send network packets to the robot or join its Wi-Fi network.
